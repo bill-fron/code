@@ -79,11 +79,16 @@ button:hover {
     background-color: darkorange;
   }
 
-32. button:hover: **"버튼 위에 마우스가 올라가 있는 동안"**이라는 뜻
+32. button:hover: "버튼 위에 마우스가 올라가 있는 동안"이라는 뜻
     :hover가 붙으면 평소가 아니라 그 순간의 모습을 따로 정할 수 있다
 33. background-color: darkorange;: 그때만 배경색을 진한 주황으로 바뀐다
     마우스를 치우면 원래 색으로 돌아온다
 
+input:focus { border-color: green; } 
+34. :focus는 "지금 선택되어 입력 중인 상태" 입력창 클릭했을때 테두리 색이 바뀐다.
+  - 크롬에서는 기본설정 때문에 border-color 코드만 쓰면 테두리 변화 확인이 안될수 
+    있기 때문에 outline: none; 코드를 아래 추가해줘야된다.
+    
 C:\Users\worka\AppData\Local\Programs\Microsoft VS Code
 
 
