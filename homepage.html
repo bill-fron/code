@@ -24,6 +24,35 @@
       color: #999;
       padding: 24px;
     }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: inherit;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #555;
+    }
+    #postList {
+      list-style: none;
+      padding: 0;
+    }
+    #postList li {
+      border-bottom: 1px solid #eee;
+      padding: 16px 0;
+    }
   </style>
 </head>
 <body>
@@ -32,8 +61,35 @@
   </header>
   <main>
     <h2>게시판</h2>
-    <p>여기에 게시판이 들어올 거예요.</p>
+    <input id="postTitle" placeholder="제목">
+    <textarea id="postContent" rows="4" placeholder="내용을 입력하세요"></textarea>
+    <button onclick="addPost()">글쓰기</button>
+    <ul id="postList"></ul>
   </main>
   <footer>© 2026 지원</footer>
+    <script>
+    function addPost() {
+      const title = document.getElementById("postTitle").value;
+      const content = document.getElementById("postContent").value;
+
+      if (title.trim() === "" || content.trim() === "") {
+        alert("제목과 내용을 모두 입력해 주세요!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      const h3 = document.createElement("h3");
+      h3.innerText = title;
+      const p = document.createElement("p");
+      p.innerText = content;
+
+      li.appendChild(h3);
+      li.appendChild(p);
+      document.getElementById("postList").prepend(li);
+
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postContent").value = "";
+    }
+  </script>
 </body>
 </html>
